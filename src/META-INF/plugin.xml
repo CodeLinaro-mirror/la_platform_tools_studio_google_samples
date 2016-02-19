@@ -1,0 +1,38 @@
+<idea-plugin version="2">
+  <id>com.google.cluestick.studioclient</id>
+  <name>Google Developers Samples</name>
+  <version>0.3.0</version>
+  <vendor url="https://developers.google.com">Google Developers</vendor>
+
+  <!-- TODO(thorogood): These provide e.g. NetHttpTransport -->
+  <depends>org.jetbrains.android</depends>
+  <depends>com.google.gct.login</depends>
+
+  <description><![CDATA[
+    <h1>Google Developers Samples</h1>
+    <p>
+      Allows searching Google's code samples and other resources based on the active symbol.
+    </p>
+    ]]></description>
+
+  <idea-version since-build="131"/>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="com.google.devrel.cluestick.searchservice.CluestickSearch"
+                        serviceInterface="com.google.devrel.cluestick.searchservice.CluestickSearch" />
+    <projectService serviceImplementation="com.google.devrel.cluestick.studioclient.DynamicToolWindowWrapper"/>
+  </extensions>
+
+  <application-components>
+  </application-components>
+
+  <project-components>
+  </project-components>
+
+  <actions>
+    <action id="Cluestick.SearchMenu" class="com.google.devrel.cluestick.studioclient.FindSampleUsageAction" text="_Find Sample Code">
+      <add-to-group group-id="EditorPopupMenu1.FindRefactor" anchor="after" relative-to-action="FindUsages" />
+      <keyboard-shortcut keymap="$default" first-keystroke="alt F8" />
+    </action>
+  </actions>
+</idea-plugin>
