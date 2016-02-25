@@ -45,7 +45,6 @@ import java.util.List;
  */
 public class DynamicToolWindowWrapper {
   private static final String TOOL_WINDOW_TAG = "Find Sample Code";
-  private static final String TOOL_WINDOW_TITLE = "for %s";
   private Project project;
   private ToolWindow toolWindow;
 
@@ -73,7 +72,9 @@ public class DynamicToolWindowWrapper {
       }
     });
 
-    String title = String.format(TOOL_WINDOW_TITLE, symbol.symbolName);
+    // nb. Title is intentionally blank, this allows only a single Find Samples window at once
+    // (title dedups).
+    String title = "";
     Content content = ContentFactory.SERVICE.getInstance().createContent(view, title, false);
     content.setDisposer(view);
     content.setShouldDisposeContent(false);  // prevent multiple dispose
