@@ -17,9 +17,9 @@ package com.google.devrel.cluestick.searchservice;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
@@ -112,12 +112,19 @@ public class EventLog {
         return false;
       }
       PendingEvent other = (PendingEvent) o;
-      return Objects.equals(action, other.action) && Objects.equals(resultKey, other.resultKey);
+      return equals(action, other.action) && equals(resultKey, other.resultKey);
     }
 
     @Override
     public int hashCode() {
-      return Objects.hash(action, resultKey);
+      return Arrays.hashCode(new Object[] {action, resultKey});
+    }
+
+    /**
+     * Helper due to lack of Java 1.7+.
+     */
+    private static boolean equals(Object a, Object b) {
+      return (a == b) || (a != null && a.equals(b));
     }
   }
 }
