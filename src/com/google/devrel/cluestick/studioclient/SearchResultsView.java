@@ -134,7 +134,6 @@ public class SearchResultsView extends JPanel implements Disposable {
 
     DefaultActionGroup actionGroup = new DefaultActionGroup();
     actionGroup.add(new OpenURLAction());
-    actionGroup.add(new ProvideFeedbackAction());
     ActionManager actionManager = ActionManager.getInstance();
     PopupHandler.installPopupHandler(tree, actionGroup, ActionPlaces.USAGE_VIEW_POPUP, actionManager);
 
@@ -271,17 +270,6 @@ public class SearchResultsView extends JPanel implements Disposable {
     @Override
     public void actionPerformed(AnActionEvent e) {
       invokeSelectAction(getSingleSelectedNode());
-    }
-  }
-
-  private class ProvideFeedbackAction extends AnAction implements DumbAware {
-    private ProvideFeedbackAction() {
-      super("Provide feedback", null, IconFetcher.GoogleDevelopers);
-    }
-
-    @Override
-    public void actionPerformed(AnActionEvent e) {
-      openExternalBrowser("https://goto.google.com/cluestick-feedback");
     }
   }
 
