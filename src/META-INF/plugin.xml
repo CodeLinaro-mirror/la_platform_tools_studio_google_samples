@@ -1,7 +1,7 @@
 <idea-plugin version="2">
   <id>com.google.cluestick.studioclient</id>
   <name>Google Developers Samples</name>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
   <vendor url="https://developers.google.com">Google Developers</vendor>
 
   <!-- TODO(thorogood): These provide e.g. NetHttpTransport -->
