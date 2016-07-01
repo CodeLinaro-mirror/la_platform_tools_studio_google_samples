@@ -38,7 +38,6 @@ import java.util.List;
 public class CluestickSearch {
   private static final Logger LOG =
       Logger.getInstance("#com.google.devrel.cluestick.searchservice.CluestickSearch");
-  public static final String DEFAULT_USER_AGENT = "cluestick search";
 
   private final Search searchService;
   private String sessionId;
@@ -61,6 +60,7 @@ public class CluestickSearch {
   public void logEvent(@Nullable String action, @Nullable String resultKey, int signal) {
     EventReq event = new EventReq();
     event.setAction(action);
+    event.setSessionId(sessionId);
     event.setResultKey(resultKey);
     event.setSignal(signal);
     event.setSignal(event.getSignal().intValue() + signal);
@@ -90,11 +90,7 @@ public class CluestickSearch {
     // TODO(thoroogod): For now, request all contents of result files. This may not be actually
     // that practical in terms of bandwidth.
     request.setAllContext(true);
-    if (userAgent == null) {
-      request.setUserAgent(userAgent);
-    } else {
-      request.setUserAgent(DEFAULT_USER_AGENT);
-    }
+    request.setUserAgent(userAgent);
 
     SearchResponse response = request.execute();
     if (response.getSessionId() != null) {
