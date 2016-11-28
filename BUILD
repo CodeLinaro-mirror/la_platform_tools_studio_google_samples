@@ -1,0 +1,35 @@
+load("//tools/base/bazel:bazel.bzl", "iml_module")
+
+iml_module(
+    name = "google-samples",
+    srcs = ["src"],
+    tags = ["managed"],
+    visibility = ["//visibility:public"],
+    # do not sort: must match IML order
+    deps = [
+        "//tools/idea/.idea/libraries:Guava",
+        "//tools/adt/idea/android[module]",
+        "//tools/idea/platform/extensions[module]",
+        "//tools/idea/platform/annotations[module]",
+        "//tools/idea/.idea/libraries:JUnit4[test]",
+        "//tools/idea/platform/platform-api[module]",
+        "//tools/studio/google/cloud/tools/google-login-plugin:google-login-as[module]",
+        "//tools/idea/platform/core-api[module]",
+        "//tools/idea/platform/editor-ui-api[module]",
+        "//tools/idea/platform/analysis-api[module]",
+        "//tools/idea/platform/indexing-api[module]",
+        "//tools/idea/xml/xml-psi-api[module]",
+        "//tools/idea/platform/projectModel-api[module]",
+        "//tools:idea.platform-impl_and_others[module]",
+        "//tools/idea/platform/lang-api[module]",
+        "//tools/idea/java/java-psi-api[module]",
+        "//tools/idea/java/java-psi-impl[module]",
+        "//tools/idea/plugins/groovy/groovy-psi[module]",
+        "//tools/idea/.idea/libraries:google-api-java-client",
+        "//tools:idea.java-analysis-impl[module]",
+        "//tools/idea/java/openapi[module]",
+        "//tools:idea.java-impl[module]",
+        "//tools:idea.compiler-impl_and_others[module]",
+        "//tools/idea/.idea/libraries:mockito[test]",
+    ],
+)
