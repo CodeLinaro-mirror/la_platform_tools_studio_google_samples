@@ -31,6 +31,10 @@ import com.intellij.openapi.components.ServiceManager;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.editor.Editor;
 import com.intellij.openapi.extensions.PluginId;
+import com.intellij.openapi.progress.ProgressIndicator;
+import com.intellij.openapi.progress.ProgressManager;
+import com.intellij.openapi.progress.Task;
+import com.intellij.openapi.progress.impl.BackgroundableProcessIndicator;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.wm.ToolWindow;
 import com.intellij.psi.PsiDocumentManager;
@@ -77,9 +81,9 @@ public class FindSampleUsageAction extends CodeInsightAction implements CodeInsi
     IdeaPluginDescriptor pluginDescriptor = PluginManager.getPlugin(PluginId.getId(PLUGIN_ID));
     final String userAgent = pluginDescriptor.getName() + "/" + pluginDescriptor.getVersion();
 
-    ApplicationManager.getApplication().executeOnPooledThread(new Runnable() {
+    Task.Backgroundable task = new Task.Backgroundable(project, "Finding Samples") {
       @Override
-      public void run() {
+      public void run(@NotNull ProgressIndicator indicator) {
         List<Result> results;
         try {
           results = ServiceManager.getService(CluestickSearch.class).performSearch(
@@ -95,7 +99,9 @@ public class FindSampleUsageAction extends CodeInsightAction implements CodeInsi
           showSamplesToolWindow(project, symbol, results);
         }
       }
-    });
+    };
+
+    ProgressManager.getInstance().runProcessWithProgressAsynchronously(task, new BackgroundableProcessIndicator(task));
   }
 
   @Override
