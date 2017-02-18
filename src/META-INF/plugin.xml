@@ -1,4 +1,4 @@
-<idea-plugin version="2">
+<idea-plugin>
   <id>com.google.cluestick.studioclient</id>
   <name>Google Developers Samples</name>
   <version>0.3.1</version>
