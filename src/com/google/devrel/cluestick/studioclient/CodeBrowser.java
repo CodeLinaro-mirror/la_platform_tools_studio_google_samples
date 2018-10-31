@@ -65,7 +65,7 @@ import javax.swing.JPanel;
  * CodeBrowser implements Browser to show Cluestick search results containing code.
  */
 class CodeBrowser extends JPanel implements Browser, Disposable {
-  private static final Color HIGHLIGHT_BACKGROUND = UIUtil.getTreeUnfocusedSelectionBackground();
+  private static final Color HIGHLIGHT_BACKGROUND = UIUtil.getTreeSelectionBackground(false);
   private static final TextAttributes HIGHLIGHT_ATTRIBUTES =
       new TextAttributes(null, HIGHLIGHT_BACKGROUND, null, EffectType.SEARCH_MATCH, Font.BOLD);
   private static final Pattern WHITESPACE_PREFIX = Pattern.compile("^\\s*");
