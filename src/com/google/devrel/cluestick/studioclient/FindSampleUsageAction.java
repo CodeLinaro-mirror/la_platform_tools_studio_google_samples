@@ -24,7 +24,7 @@ import com.intellij.codeInsight.actions.CodeInsightAction;
 import com.intellij.codeInsight.hint.HintManager;
 import com.intellij.find.actions.FindUsagesInFileAction;
 import com.intellij.ide.plugins.IdeaPluginDescriptor;
-import com.intellij.ide.plugins.PluginManager;
+import com.intellij.ide.plugins.PluginManagerCore;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.components.ServiceManager;
@@ -78,7 +78,7 @@ public class FindSampleUsageAction extends CodeInsightAction implements CodeInsi
       return;
     }
 
-    IdeaPluginDescriptor pluginDescriptor = PluginManager.getPlugin(PluginId.getId(PLUGIN_ID));
+    IdeaPluginDescriptor pluginDescriptor = PluginManagerCore.getPlugin(PluginId.getId(PLUGIN_ID));
     final String userAgent = pluginDescriptor.getName() + "/" + pluginDescriptor.getVersion();
 
     Task.Backgroundable task = new Task.Backgroundable(project, "Finding Samples") {
