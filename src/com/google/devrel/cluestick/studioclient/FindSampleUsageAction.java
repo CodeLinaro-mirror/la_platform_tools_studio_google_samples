@@ -19,7 +19,7 @@ import com.google.devrel.cluestick.searchservice.CluestickSearch;
 
 import com.appspot.cluestick_server.search.model.Result;
 import com.intellij.codeInsight.CodeInsightActionHandler;
-import com.intellij.codeInsight.TargetElementUtilBase;
+import com.intellij.codeInsight.TargetElementUtil;
 import com.intellij.codeInsight.actions.CodeInsightAction;
 import com.intellij.codeInsight.hint.HintManager;
 import com.intellij.find.actions.FindUsagesInFileAction;
@@ -127,14 +127,14 @@ public class FindSampleUsageAction extends CodeInsightAction implements CodeInsi
    */
   @Nullable
   private Symbol findSymbol(@NotNull Editor editor, int offset) {
-    TargetElementUtilBase util = TargetElementUtilBase.getInstance();
+    TargetElementUtil util = TargetElementUtil.getInstance();
     PsiElement targetElement = util.findTargetElement(editor, util.getAllAccepted(), offset);
 
     Collection<Symbol> out = PsiHelpers.findSymbols(targetElement);
     if (out.isEmpty()) {
       // This could be an unindexed element - aka appearing in red. Fallback to a traversal,
       // just to try to get a basic symbol out.
-      PsiReference reference = TargetElementUtilBase.findReference(editor, offset);
+      PsiReference reference = TargetElementUtil.findReference(editor, offset);
       if (reference instanceof PsiJavaCodeReferenceElement) {
         String qualifiedName = ((PsiJavaCodeReferenceElement) reference).getQualifiedName();
         if (qualifiedName != null) {
