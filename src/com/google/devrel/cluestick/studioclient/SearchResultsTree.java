@@ -63,7 +63,6 @@ public final class SearchResultsTree extends Tree {
     if (symbol.packageName != null && !symbol.packageName.isEmpty()) {
       symbolNode.prefix = symbol.packageName + ".";
     }
-    symbolNode.icon = AllIcons.Nodes.EjbFinderMethod;
     symbolNode.text = symbol.symbolName;
     symbolHeading.add(symbolNode);
 
