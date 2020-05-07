@@ -264,7 +264,7 @@ public final class SearchResultsTree extends Tree {
         Result result = node.getSearchResult();
 
         if (!hasCode(result)) {
-          setIcon(AllIcons.Actions.CreateFromUsage);  // "light bulb" icon
+          setIcon(AllIcons.Actions.IntentionBulb);  // "light bulb" icon
           append(result.getText());
           return;
         }
