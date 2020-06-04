@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="5" by="lint 4.2.0-dev">
+
+    <issue
+        id="DefaultLocale"
+        message="Implicitly using the default locale is a common source of bugs: Use `String.format(Locale, ...)` instead">
+        <location
+            file="src/com/google/devrel/cluestick/studioclient/CodeBrowser.java"
+            line="182"/>
+    </issue>
+
+    <issue
+        id="UseValueOf"
+        message="Use `Integer.valueOf(signal)` instead">
+        <location
+            file="src/com/google/devrel/cluestick/searchservice/EventLog.java"
+            line="65"/>
+    </issue>
+
+    <issue
+        id="UseValueOf"
+        message="Use `Integer.valueOf(signalObject.intValue() + signal)` instead">
+        <location
+            file="src/com/google/devrel/cluestick/searchservice/EventLog.java"
+            line="67"/>
+    </issue>
+
+</issues>
