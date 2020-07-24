@@ -83,6 +83,7 @@ iml_module(
     # do not sort: must match IML order
     deps = [
         "//prebuilts/studio/intellij-sdk:studio-sdk",
+        "//tools/adt/idea/.idea/libraries:unb.studio-plugin-java",
         "//tools/adt/idea/.idea/libraries:unb.Guava",
         "//tools/adt/idea/android:unb.intellij.android.core[module]",
         "//tools/studio/google/cloud/tools/google-login-plugin:unb.google-login-as[module]",
