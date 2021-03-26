@@ -27,7 +27,6 @@ import com.intellij.ide.plugins.IdeaPluginDescriptor;
 import com.intellij.ide.plugins.PluginManagerCore;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.application.ApplicationManager;
-import com.intellij.openapi.components.ServiceManager;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.editor.Editor;
 import com.intellij.openapi.extensions.PluginId;
@@ -86,8 +85,7 @@ public class FindSampleUsageAction extends CodeInsightAction implements CodeInsi
       public void run(@NotNull ProgressIndicator indicator) {
         List<Result> results;
         try {
-          results = ServiceManager.getService(CluestickSearch.class).performSearch(
-              symbol, userAgent);
+          results = ApplicationManager.getApplication().getService(CluestickSearch.class).performSearch(symbol, userAgent);
         } catch (IOException ex) {
           LOG.warn("Couldn't perform Cluestick search", ex);
           showMessage(editor, String.format("Samples are currently unavailable for: %s", symbol));
