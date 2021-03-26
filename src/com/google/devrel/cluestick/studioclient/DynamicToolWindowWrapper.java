@@ -17,7 +17,6 @@ package com.google.devrel.cluestick.studioclient;
 
 import com.appspot.cluestick_server.search.model.Result;
 import com.intellij.openapi.actionSystem.AnAction;
-import com.intellij.openapi.components.ServiceManager;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.wm.ToolWindow;
 import com.intellij.openapi.wm.ToolWindowAnchor;
@@ -53,7 +52,7 @@ public class DynamicToolWindowWrapper {
   }
 
   public static DynamicToolWindowWrapper getInstance(Project project) {
-    return ServiceManager.getService(project, DynamicToolWindowWrapper.class);
+    return project.getService(DynamicToolWindowWrapper.class);
   }
 
   public ToolWindow getToolWindow(Symbol symbol, List<Result> results) {
