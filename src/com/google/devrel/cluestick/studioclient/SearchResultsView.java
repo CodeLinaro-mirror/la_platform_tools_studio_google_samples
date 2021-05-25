@@ -134,8 +134,7 @@ public class SearchResultsView extends JPanel implements Disposable {
 
     DefaultActionGroup actionGroup = new DefaultActionGroup();
     actionGroup.add(new OpenURLAction());
-    ActionManager actionManager = ActionManager.getInstance();
-    PopupHandler.installPopupHandler(tree, actionGroup, ActionPlaces.USAGE_VIEW_POPUP, actionManager);
+    PopupHandler.installPopupMenu(tree, actionGroup, ActionPlaces.USAGE_VIEW_POPUP);
 
     TreeUtil.expandAll(tree);
   }
