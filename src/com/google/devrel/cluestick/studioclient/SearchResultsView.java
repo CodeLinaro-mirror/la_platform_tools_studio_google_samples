@@ -28,7 +28,7 @@ import com.intellij.openapi.actionSystem.ActionPlaces;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.actionSystem.DefaultActionGroup;
-import com.intellij.openapi.components.ServiceManager;
+import com.intellij.openapi.application.ApplicationManager;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.openapi.project.DumbAware;
 import com.intellij.openapi.project.Project;
@@ -80,7 +80,7 @@ public class SearchResultsView extends JPanel implements Disposable {
 
   public SearchResultsView(@NotNull final Project project, @NotNull final Symbol symbol,
       @NotNull final List<Result> results) {
-    eventLog = new EventLog(ServiceManager.getService(CluestickSearch.class));
+    eventLog = new EventLog(ApplicationManager.getApplication().getService(CluestickSearch.class));
 
     setLayout(new BorderLayout());
 
@@ -134,8 +134,7 @@ public class SearchResultsView extends JPanel implements Disposable {
 
     DefaultActionGroup actionGroup = new DefaultActionGroup();
     actionGroup.add(new OpenURLAction());
-    ActionManager actionManager = ActionManager.getInstance();
-    PopupHandler.installPopupHandler(tree, actionGroup, ActionPlaces.USAGE_VIEW_POPUP, actionManager);
+    PopupHandler.installPopupMenu(tree, actionGroup, ActionPlaces.USAGE_VIEW_POPUP);
 
     TreeUtil.expandAll(tree);
   }
