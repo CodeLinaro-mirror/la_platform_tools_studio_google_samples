@@ -23,12 +23,6 @@
     <projectService serviceImplementation="com.google.devrel.cluestick.studioclient.DynamicToolWindowWrapper"/>
   </extensions>
 
-  <application-components>
-  </application-components>
-
-  <project-components>
-  </project-components>
-
   <actions>
     <action id="Cluestick.SearchMenu" class="com.google.devrel.cluestick.studioclient.FindSampleUsageAction" text="_Find Sample Code">
       <add-to-group group-id="EditorPopupMenu1.FindRefactor" anchor="after" relative-to-action="FindUsages" />
