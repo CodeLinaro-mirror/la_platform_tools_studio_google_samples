@@ -180,7 +180,7 @@ class PsiHelpers {
 
       // PsiMember is a member, e.g., a field (enum/variable) or method, on a class.
       if (targetElement instanceof PsiMember) {
-        yield((PsiMember) targetElement);
+        this.yield((PsiMember) targetElement);
       }
 
       // PsiMethod is a method on a class. Find all the methods it overrides, regardless of how
@@ -192,7 +192,7 @@ class PsiHelpers {
 
         for (int i = 0; i < queue.size(); ++i) {
           PsiMethod method = queue.get(i);
-          if (i > 0 && !yield(method)) {  // don't yield first method, done as PsiMember above
+          if (i > 0 && !this.yield(method)) {  // don't yield first method, done as PsiMember above
             continue;
           }
           List<MethodSignatureBackedByPsiMethod> supers =
@@ -218,7 +218,7 @@ class PsiHelpers {
         if (type instanceof PsiClassType) {
           targetElement = ((PsiClassType) type).resolve();
         } else {
-          yield(type.getCanonicalText());  // probably int, float etc
+          this.yield(type.getCanonicalText());  // probably int, float etc
         }
       }
 
@@ -237,14 +237,14 @@ class PsiHelpers {
         // Yield all binary super classes, in order closest -> farthest. This will yield e.g.,
         // MainActivity to [Activity,Context].
         while ((current = nearestBinaryClass(current)) != null) {
-          yield(current);
+          this.yield(current);
           current = current.getSuperClass();
         }
 
         // Yield only directly implemented interfaces.
         PsiClass interfaces[] = targetClass.getInterfaces();
         for (PsiClass i : interfaces) {
-          yield(i);
+          this.yield(i);
         }
       }
     }
@@ -267,7 +267,7 @@ class PsiHelpers {
      */
     private boolean yield(@Nullable PsiClass c) {
       if (elementInBinaryClass(c)) {
-        return yield(c.getQualifiedName());
+        return this.yield(c.getQualifiedName());
       }
       return false;
     }
@@ -288,7 +288,7 @@ class PsiHelpers {
           classPrefix = String.format("%s.", qualifiedName);
         }
       }
-      return yield(String.format("%s%s", classPrefix, m.getName()));
+      return this.yield(String.format("%s%s", classPrefix, m.getName()));
     }
   }
 }
