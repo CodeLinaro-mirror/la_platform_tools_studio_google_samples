@@ -6,7 +6,6 @@
 
   <!-- TODO(thorogood): These provide e.g. NetHttpTransport -->
   <depends>org.jetbrains.android</depends>
-  <depends>com.google.gct.login</depends>
 
   <description><![CDATA[
     <h1>Google Developers Samples</h1>
